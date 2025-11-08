@@ -1,0 +1,50 @@
+<!-- Indica que esta plantilla hereda de base.html para reutilizar la estructura común (head, nav, main) --> 
+{% extends 'base.html' %}
+
+<!-- Define el contenido que reemplaza el bloque 'title' en base.html; aquí el título de la pestaña será "infantil" -->
+{% block title %} infantil {% endblock %}
+
+<!-- Abre el bloque 'content' que será insertado dentro del <main> de base.html -->
+{% block content %}
+<link rel="stylesheet" href="/static/es.css">
+  <!-- Encabezado visible en la página que indica la sección mostrada-->
+  <h1 style="color: rgb(189, 108, 240);">video de habitos de ahorro</h1>
+  <!-- Lista no ordenada que contendrá las películas recibidas desde app.py -->
+<iframe width="560" height="315" 
+src="https://www.youtube.com/embed/m97jpAZfENk?si=SzVbDp7Zfo8c4iNj" 
+title="YouTube video player" 
+frameborder="0" 
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+referrerpolicy="strict-origin-when-cross-origin" 
+allowfullscreen></iframe>
+
+<p>El ahorro es la parte de los ingresos que no se gasta y se reserva para necesidades o metas
+   futuras, ya sean de corto plazo (como un nuevo electrodoméstico) o largo plazo 
+   (como la jubilación o la compra de una casa). Es una práctica de separar dinero para crear
+  un fondo que permita afrontar imprevistos o invertirlo en el futuro. A diferencia de la inversión,
+   el ahorro no necesariamente genera rendimientos, a menos que se coloque en un producto financiero
+    como una cuenta de ahorros que pague intereses.  </p>
+    <br>
+<p>El hábito del ahorro es la práctica de reservar una parte de tus ingresos de manera constante para alcanzar
+   metas futuras, como un fondo de emergencia, comprar una casa o jubilarte. Se desarrolla creando un presupuesto,
+  pagándote a ti mismo primero, automatizando los ahorros y evitando gastos impulsivos. </p>
+
+
+  <ul>
+<li>Logro de metas: Te ayuda a alcanzar objetivos financieros, desde los más pequeños hasta los más grandes, como viajes, educación o una vivienda. </li>
+
+<li>Fondo de emergencia: Crea un "colchón" financiero para afrontar imprevistos como gastos médicos o reparaciones inesperadas sin endeudarte. </li>
+
+<li>Estabilidad y tranquilidad: Proporciona seguridad económica y la libertad de tomar decisiones financieras sin depender únicamente del ingreso inmediato. </li>
+
+<li>Disciplina y autoconfianza: Desarrolla disciplina, paciencia y autoconfianza al lograr objetivos de manera consistente. </li>
+</ul>
+    <!-- Bucle Jinja que itera sobre la variable 'peliculas pasada desde   la vista -->
+    {% for pelicula in peliculas %}
+      <!-- Cada elemento de la lista muestra el título en negrita y la sinopsis -->
+      <li><strong>{{ pelicula.titulo }}</strong>: {{ pelicula.sinopsis }}</li>
+    <!-- Fin del bucle for -->
+    {% endfor %}
+  </ul>
+<!-- Cierra el bloque 'content' -->
+{% endblock %}
